@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Kasih, Tanggung Jawab & Toleransi</title>
+    <!-- Memuat Tailwind CSS dan Google Fonts Inter -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fb;
+            color: #2b2d42;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .draggable-card {
+            user-select: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .draggable-card.selected-touch {
+            ring: 4px;
+            outline: 3px solid #f59e0b;
+            transform: scale(1.03);
+        }
+
+        .dropzone-area.drag-over {
+            background-color: #e0e7ff;
+            border-color: #3a5a98;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-[#283f6e] via-[#3a5a98] to-[#2b4c8c] text-white py-5 px-4 text-center shadow-lg sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Media Pembelajaran Interaktif: Nilai Karakter Kristiani</h1>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Kasih, Tanggung Jawab, dan Toleransi dalam Kehidupan Sehari-hari</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 py-3 px-4 sticky top-[76px] sm:top-[84px] z-40">
+        <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-2 sm:gap-4">
+            <button id="nav-belajar" onclick="switchTab('belajar')" class="nav-btn bg-[#3a5a98] text-white border-2 border-[#3a5a98] px-4 py-2 rounded-full text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+                <span>📖</span> Belajar Materi
+            </button>
+            <button id="nav-bermain" onclick="switchTab('bermain')" class="nav-btn bg-white text-[#3a5a98] hover:bg-blue-50 border-2 border-[#3a5a98] px-4 py-2 rounded-full text-sm font-semibold transition flex items-center gap-2">
+                <span>🎮</span> Bermain & Kuis
+            </button>
+            <button id="nav-latihan" onclick="switchTab('latihan')" class="nav-btn bg-white text-[#3a5a98] hover:bg-blue-50 border-2 border-[#3a5a98] px-4 py-2 rounded-full text-sm font-semibold transition flex items-center gap-2">
+                <span>🧠</span> Studi Kasus (HOTS)
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+        <!-- ================================================= -->
+        <!-- 1. MENU BELAJAR                                   -->
+        <!-- ================================================= -->
+        <section id="belajar" class="section-panel active space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Pilar Karakter Hidup Bermasyarakat
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Klik pada salah satu pilar di bawah ini untuk mempelajari makna serta landasan firman Tuhannya:</p>
+                
+                <div class="bg-indigo-50/80 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-around gap-3">
+                    <button onclick="showBelajarDetail('kasih-tab')" class="w-full sm:w-auto flex-1 bg-white hover:bg-[#3a5a98] hover:text-white text-slate-800 font-bold py-4 px-5 rounded-xl shadow-sm border-l-4 border-[#3a5a98] transition transform hover:scale-105 text-center">
+                        <div class="text-lg">❤️ Kasih</div>
+                        <div class="text-xs font-medium opacity-80 mt-1">(1 Korintus 13:4-7)</div>
+                    </button>
+
+                    <div class="text-xl font-bold text-[#3a5a98]">➕</div>
+
+                    <button onclick="showBelajarDetail('tanggungjawab-tab')" class="w-full sm:w-auto flex-1 bg-white hover:bg-[#3a5a98] hover:text-white text-slate-800 font-bold py-4 px-5 rounded-xl shadow-sm border-l-4 border-[#3a5a98] transition transform hover:scale-105 text-center">
+                        <div class="text-lg">🛡️ Tanggung Jawab</div>
+                        <div class="text-xs font-medium opacity-80 mt-1">(Kolose 3:23)</div>
+                    </button>
+
+                    <div class="text-xl font-bold text-[#3a5a98]">➕</div>
+
+                    <button onclick="showBelajarDetail('toleransi-tab')" class="w-full sm:w-auto flex-1 bg-white hover:bg-[#3a5a98] hover:text-white text-slate-800 font-bold py-4 px-5 rounded-xl shadow-sm border-l-4 border-[#3a5a98] transition transform hover:scale-105 text-center">
+                        <div class="text-lg">🤝 Toleransi</div>
+                        <div class="text-xs font-medium opacity-80 mt-1">(Roma 12:18)</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DETAIL MATERI -->
+            <div id="materi-card" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap gap-2 mb-5 border-b border-slate-100 pb-4">
+                    <button id="btn-kasih-tab" onclick="openSubTab('kasih-tab')" class="sub-tab-btn bg-[#3a5a98] text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+                        ❤️ Kasih
+                    </button>
+                    <button id="btn-tanggungjawab-tab" onclick="openSubTab('tanggungjawab-tab')" class="sub-tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-sm font-semibold transition">
+                        🛡️ Tanggung Jawab
+                    </button>
+                    <button id="btn-toleransi-tab" onclick="openSubTab('toleransi-tab')" class="sub-tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-lg text-sm font-semibold transition">
+                        🤝 Toleransi
+                    </button>
+                </div>
+
+                <!-- Sub Tab Kasih -->
+                <div id="kasih-tab" class="tab-panel active space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800">1. Kasih (Agape)</h3>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Kasih dalam ajaran Kristiani bukan sekadar perasaan simpati, melainkan tindakan nyata yang tulus, rela berkorban, dan mengutamakan kebaikan sesama tanpa mengharapkan balasan.
+                    </p>
+                    
+                    <div class="bg-blue-50/90 border-l-4 border-[#3a5a98] p-4 rounded-r-xl">
+                        <strong class="text-[#283f6e] block mb-1 text-sm sm:text-base">📖 Landasan Alkitab: 1 Korintus 13:4-7</strong>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Rasul Paulus menegaskan bahwa kasih itu sabar, murah hati, tidak cemburu, tidak memegahkan diri, tidak sombong, tidak mencari keuntungan diri sendiri, tidak pemarah, serta mampu menanggung dan mempercayai segala sesuatu dalam kebenaran.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <strong class="text-slate-800 block mb-1 text-sm">🏫 Penerapan di Sekolah:</strong>
+                            <p class="text-sm text-slate-600">Menolong teman yang kesulitan memahami pelajaran tanpa merendahkannya, serta mau mengampuni kesalahan teman.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <strong class="text-slate-800 block mb-1 text-sm">🏠 Penerapan di Keluarga:</strong>
+                            <p class="text-sm text-slate-600">Menghormati orang tua, berbicara dengan lemah lembut, dan membantu pekerjaan rumah dengan sukacita.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub Tab Tanggung Jawab -->
+                <div id="tanggungjawab-tab" class="tab-panel space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800">2. Tanggung Jawab</h3>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Tanggung jawab adalah kesadaran manusia akan tingkah laku atau perbuatannya, baik yang disengaja maupun tidak, serta kesediaan menanggung segala konsekuensinya dengan jujur.
+                    </p>
+
+                    <div class="bg-blue-50/90 border-l-4 border-[#3a5a98] p-4 rounded-r-xl">
+                        <strong class="text-[#283f6e] block mb-1 text-sm sm:text-base">📖 Landasan Alkitab: Kolose 3:23</strong>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Firman Tuhan mengajarkan agar apa pun yang kita perbuat, kita melakukannya dengan segenap hati seperti untuk Tuhan, dan bukan sekadar untuk menyenangkan manusia.
+                        </p>
+                    </div>
+
+                    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600">
+                        <li><strong class="text-slate-800">Integritas Kerja & Belajar:</strong> Mengerjakan tugas sekolah tepat waktu secara mandiri tanpa menyontek.</li>
+                        <li><strong class="text-slate-800">Pengelolaan Amanah:</strong> Menjaga kebersihan lingkungan, fasilitas umum, dan kepercayaan yang diberikan orang lain.</li>
+                        <li><strong class="text-slate-800">Berani Mengakui Kesalahan:</strong> Tidak melempar kesalahan kepada orang lain ketika berbuat keliru.</li>
+                    </ul>
+                </div>
+
+                <!-- Sub Tab Toleransi -->
+                <div id="toleransi-tab" class="tab-panel space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800">3. Toleransi</h3>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Toleransi adalah sikap saling menghormati, menerima, dan menghargai perbedaan latar belakang suku, agama, budaya, maupun pendapat di tengah masyarakat yang majemuk.
+                    </p>
+
+                    <div class="bg-blue-50/90 border-l-4 border-[#3a5a98] p-4 rounded-r-xl">
+                        <strong class="text-[#283f6e] block mb-1 text-sm sm:text-base">📖 Landasan Alkitab: Roma 12:18</strong>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Alkitab menasihatkan agar sedapat-dapatnya, kalau hal itu bergantung pada diri kita sendiri, kita senantiasa hidup dalam perdamaian dengan semua orang.
+                        </p>
+                    </div>
+
+                    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600">
+                        <li><strong class="text-slate-800">Menghargai Ibadah Sesama:</strong> Memberi ruang dan ketenangan bagi teman yang berbeda keyakinan saat beribadah.</li>
+                        <li><strong class="text-slate-800">Menolak Perundungan (Bullying):</strong> Tidak mengejek logat bahasa, warna kulit, atau kondisi ekonomi teman.</li>
+                        <li><strong class="text-slate-800">Musyawarah & Empati:</strong> Mendengarkan pendapat orang lain dengan kepala dingin dalam diskusi kelompok.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- 2. MENU BERMAIN                                   -->
+        <!-- ================================================= -->
+        <section id="bermain" class="section-panel space-y-6">
+            <!-- GAME 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 1: Klasifikasi Sikap & Ayat Pendukung</h2>
+                    <button onclick="resetGame1()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded-lg transition">
+                        🔄 Reset Game
+                    </button>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">
+                    Tarik kartu pernyataan/ayat ke kotak yang sesuai (atau <strong>ketuk kartu lalu ketuk kotak tujuan</strong> pada layar HP):
+                </p>
+                
+                <div id="drag-items" class="flex flex-wrap gap-2.5 mb-6 min-h-[56px] p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                    <div class="draggable-card bg-[#4895ef] hover:bg-[#3a82d8] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-grab shadow-sm" draggable="true" id="item-1" data-category="kasih">1 Korintus 13:4-7</div>
+                    <div class="draggable-card bg-[#4895ef] hover:bg-[#3a82d8] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-grab shadow-sm" draggable="true" id="item-2" data-category="tanggungjawab">Bekerja segenap hati seperti untuk Tuhan</div>
+                    <div class="draggable-card bg-[#4895ef] hover:bg-[#3a82d8] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-grab shadow-sm" draggable="true" id="item-3" data-category="toleransi">Roma 12:18</div>
+                    <div class="draggable-card bg-[#4895ef] hover:bg-[#3a82d8] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-grab shadow-sm" draggable="true" id="item-4" data-category="kasih">Sabar, murah hati & rela mengampuni</div>
+                    <div class="draggable-card bg-[#4895ef] hover:bg-[#3a82d8] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-grab shadow-sm" draggable="true" id="item-5" data-category="toleransi">Menghargai teman berbeda keyakinan</div>
+                    <div class="draggable-card bg-[#4895ef] hover:bg-[#3a82d8] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-grab shadow-sm" draggable="true" id="item-6" data-category="tanggungjawab">Kolose 3:23</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="dropzone-area min-h-[140px] bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-3 flex flex-col items-center gap-2 transition cursor-pointer" data-category="kasih">
+                        <h4 class="text-sm font-bold text-[#283f6e] py-1">❤️ KASIH</h4>
+                    </div>
+                    <div class="dropzone-area min-h-[140px] bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-3 flex flex-col items-center gap-2 transition cursor-pointer" data-category="tanggungjawab">
+                        <h4 class="text-sm font-bold text-[#283f6e] py-1">🛡️ TANGGUNG JAWAB</h4>
+                    </div>
+                    <div class="dropzone-area min-h-[140px] bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-3 flex flex-col items-center gap-2 transition cursor-pointer" data-category="toleransi">
+                        <h4 class="text-sm font-bold text-[#283f6e] py-1">🤝 TOLERANSI</h4>
+                    </div>
+                </div>
+                <div id="game1-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+            </div>
+
+            <!-- GAME 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 2: Kuis Pemahaman Ayat & Nilai</h2>
+                    <div class="bg-blue-50 text-[#3a5a98] font-bold px-3.5 py-1.5 rounded-full text-sm">
+                        Skor: <span id="game2-score">0</span>
+                    </div>
+                </div>
+                <div id="quiz-game2">
+                    <p id="q2-text" class="text-base font-bold text-slate-800 mb-4"></p>
+                    <div id="q2-options" class="space-y-2.5"></div>
+                    <div id="q2-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+                </div>
+            </div>
+
+            <!-- GAME 3: LENGKAPI AYAT ALKITAB -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 3: Lengkapi Ayat Alkitab</h2>
+                    <span class="bg-indigo-50 text-[#3a5a98] font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
+                        Ayat <span id="g3-step">1</span> / 3
+                    </span>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">Pilih kata yang tepat untuk melengkapi intisari ayat pendukung berikut:</p>
+                <div id="g3-container" class="space-y-4">
+                    <div class="bg-blue-50/80 border-l-4 border-[#3a5a98] p-4 rounded-r-xl text-sm sm:text-base text-slate-800 leading-relaxed" id="g3-verse-box"></div>
+                    <div class="flex flex-wrap gap-2.5" id="g3-choices"></div>
+                    <div id="g3-feedback" class="hidden mt-3 p-3.5 rounded-xl text-sm font-medium"></div>
+                </div>
+            </div>
+
+            <!-- GAME 4: BENAR ATAU SALAH CEPAT -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 4: Tantangan Benar atau Salah</h2>
+                    <div class="bg-emerald-50 text-emerald-800 font-bold px-3.5 py-1.5 rounded-full text-sm">
+                        Skor: <span id="g4-score">0</span> / 5
+                    </div>
+                </div>
+                <div id="g4-container" class="space-y-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm sm:text-base font-medium text-slate-800" id="g4-statement"></div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="checkGame4(true)" class="flex-1 min-w-[130px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-sm">
+                            ✅ BENAR
+                        </button>
+                        <button onclick="checkGame4(false)" class="flex-1 min-w-[130px] bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-sm">
+                            ❌ SALAH
+                        </button>
+                    </div>
+                    <div id="g4-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+                </div>
+            </div>
+
+            <!-- GAME 5: KARTU MEMORI PASANGAN -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 5: Kartu Memori Nilai & Ayat</h2>
+                    <button onclick="initGame5()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded-lg transition">
+                        🔄 Acak Ulang Kartu
+                    </button>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">Klik dua kartu untuk mencocokkan nilai karakter dengan ayat pendukungnya!</p>
+                <div id="g5-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                <div id="g5-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+            </div>
+
+            <!-- GAME 6: SUSUN KATA KUNCI KARAKTER -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 6: Susun Kata Kunci Karakter</h2>
+                    <span class="bg-amber-50 text-amber-800 font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
+                        Kata <span id="g6-step">1</span> / 3
+                    </span>
+                </div>
+                <p class="text-sm text-slate-600 mb-3" id="g6-clue"></p>
+                <div id="g6-answer-slots" class="flex flex-wrap justify-center gap-2 min-h-[48px] p-3 bg-indigo-50/70 rounded-xl border border-indigo-100 mb-4"></div>
+                <div id="g6-letters" class="flex flex-wrap justify-center gap-2 mb-4"></div>
+                <div class="flex justify-center gap-2">
+                    <button onclick="clearGame6Word()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+                        ⌫ Hapus Huruf
+                    </button>
+                </div>
+                <div id="g6-feedback" class="hidden mt-4 p-3.5 rounded-xl text-sm font-medium text-center"></div>
+            </div>
+
+            <!-- GAME 7: DETEKTIF SIKAP (TEMUKAN YANG BUKAN TERMASUK) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 7: Detektif Sikap (Temukan Pengecualian)</h2>
+                    <span class="bg-purple-50 text-purple-800 font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
+                        Ronde <span id="g7-step">1</span> / 3
+                    </span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800 mb-3" id="g7-prompt"></p>
+                <div id="g7-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="g7-feedback" class="hidden mt-4 p-3.5 rounded-xl text-sm font-medium"></div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- 3. MENU LATIHAN HOTS                              -->
+        <!-- ================================================= -->
+        <section id="latihan" class="section-panel space-y-6">
+            <!-- STUDI KASUS 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 1: Analisis Nilai Tanggung Jawab & Kasih (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Bacalah ilustrasi kasus berikut dengan saksama!</p>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-amber-900 block mb-1">Skenario Kasus:</strong>
+                    Andi ditunjuk sebagai ketua kelompok proyek sosial kelas. Sehari sebelum presentasi, salah satu anggota kelompoknya sakit keras sehingga bagian tugas anggota tersebut belum selesai. Anggota lain mengusulkan agar nama anak yang sakit itu dicoret saja dari daftar kelompok.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Pertanyaan: Berdasarkan prinsip <span class="text-[#3a5a98]">Kasih (1 Korintus 13:4-7)</span> dan <span class="text-[#3a5a98]">Tanggung Jawab (Kolose 3:23)</span>, tindakan manakah yang paling mencerminkan karakter Kristiani bagi Andi?
+                </p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="checkHots1(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        A. Mencoret nama anggota yang sakit agar nilai kelompok tetap aman dan adil.
+                    </button>
+                    <button onclick="checkHots1(true)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        B. Mengajak anggota lain membagi sisa tugas bersama-sama, tetap mencantumkan namanya, lalu menjenguk atau mendoakannya.
+                    </button>
+                    <button onclick="checkHots1(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        C. Meminta penundaan tugas kepada guru dengan alasan kelompok tidak bisa bekerja tanpa anggota tersebut.
+                    </button>
+                    <button onclick="checkHots1(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        D. Menyelesaikan seluruh tugas sendirian sambil memarahi anggota yang sakit lewat pesan singkat.
+                    </button>
+                </div>
+
+                <div id="hots1-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- STUDI KASUS 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 2: Evaluasi Sikap Toleransi (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Evaluasilah situasi berikut berdasarkan prinsip <strong class="text-[#3a5a98]">Roma 12:18</strong>!</p>
+                
+                <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-sky-900 block mb-1">Situasi:</strong>
+                    Dalam rapat panitia pentas seni sekolah, terjadi perbedaan jadwal latihan karena bertepatan dengan waktu ibadah hari Jumat dan ibadah pemuda gereja. Maria mengusulkan agar jadwal latihan digeser sehingga semua anggota panitia tetap dapat beribadah sesuai keyakinan masing-masing sebelum latihan dimulai.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Apakah tindakan Maria sudah tepat dalam mempraktikkan nilai toleransi tanpa mengorbankan tanggung jawab kepanitiaan?
+                </p>
+
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="checkHots2(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shadow-sm">
+                        ✅ Ya, Tindakan Tepat
+                    </button>
+                    <button onclick="checkHots2(false)" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition shadow-sm">
+                        ❌ Tidak, Kurang Tepat
+                    </button>
+                </div>
+
+                <div id="hots2-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- STUDI KASUS 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 3: Integritas Akademik & Tanggung Jawab (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Analisislah dilema integritas berikut berdasarkan prinsip <strong class="text-[#3a5a98]">Kolose 3:23</strong>!</p>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-amber-900 block mb-1">Skenario Kasus:</strong>
+                    Saat ujian akhir semester berlangsung dan pengawas sedang keluar sebentar, sahabat karib Samuel mengirimkan pesan berisi foto jawaban soal esai yang sulit. Samuel belum sempat mempelajari bagian tersebut dan khawatir nilainya turun.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Pertanyaan: Bagaimana sikap Samuel yang mencerminkan tanggung jawab sejati di hadapan Tuhan serta kasih yang benar terhadap sahabatnya?
+                </p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="checkHots3(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        A. Menyalin jawaban tersebut agar tidak mengecewakan sahabat yang sudah berniat baik membantu.
+                    </button>
+                    <button onclick="checkHots3(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        B. Langsung melaporkan sahabatnya ke guru di depan kelas agar mendapat hukuman berat.
+                    </button>
+                    <button onclick="checkHots3(true)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        C. Menolak melihat jawaban itu, mengerjakan semampunya dengan jujur, lalu menasihati sahabatnya dengan lembut setelah ujian selesai.
+                    </button>
+                    <button onclick="checkHots3(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        D. Menyalin sebagian kecil saja agar tidak ketahuan pengawas dan nilainya tetap aman.
+                    </button>
+                </div>
+
+                <div id="hots3-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- STUDI KASUS 4 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 4: Kasih di Tengah Perselisihan Media Sosial (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Analisislah situasi ruang digital berikut berdasarkan prinsip <strong class="text-[#3a5a98]">1 Korintus 13:4-7</strong>!</p>
+                
+                <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-sky-900 block mb-1">Situasi:</strong>
+                    Di grup obrolan kelas, terjadi kesalahpahaman yang membuat Daud disindir dan disalahkan secara terbuka oleh seorang teman atas keterlambatan pengumpulan dana acara kelas, padahal Daud sudah menyerahkannya tepat waktu kepada bendahara.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Pertanyaan: Respons manakah yang menunjukkan kedewasaan kasih yang sabar dan mencari kebenaran?
+                </p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="checkHots4(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        A. Membalas sindiran di grup dengan kata-kata pedas agar seluruh kelas tahu siapa yang salah.
+                    </button>
+                    <button onclick="checkHots4(true)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        B. Meluruskan fakta dengan bahasa yang tenang dan sopan di grup tanpa merendahkan teman tersebut, serta menyelesaikan kesalahpahaman secara pribadi.
+                    </button>
+                    <button onclick="checkHots4(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        C. Keluar dari grup kelas dan memblokir semua teman agar tidak perlu berurusan lagi.
+                    </button>
+                    <button onclick="checkHots4(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        D. Diam saja tanpa memberikan klarifikasi dan menyimpan dendam kepada teman tersebut.
+                    </button>
+                </div>
+
+                <div id="hots4-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- STUDI KASUS 5 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 5: Toleransi Budaya & Kebersamaan di Lingkungan Baru (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Analisislah kasus berikut berdasarkan prinsip <strong class="text-[#3a5a98]">Roma 12:18</strong>!</p>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-amber-900 block mb-1">Skenario Kasus:</strong>
+                    Kelas X kedatangan siswa pindahan dari daerah luar pulau yang memiliki logat bicara khas dan kebiasaan makan berbeda. Beberapa siswa mulai menirukan logatnya untuk bahan tertawaan saat jam istirahat.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Pertanyaan: Sebagai pembawa damai di lingkungan sekolah, langkah strategis apa yang paling tepat dilakukan oleh Ester?
+                </p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="checkHots5(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        A. Ikut tertawa sejenak agar tidak dikucilkan oleh teman-teman sekelas.
+                    </button>
+                    <button onclick="checkHots5(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        B. Meminta siswa pindahan tersebut segera mengubah logat bicaranya agar tidak diejek lagi.
+                    </button>
+                    <button onclick="checkHots5(true)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        C. Mengajak siswa pindahan tersebut bergabung makan bersama, memperkenalkan budaya daerahnya secara positif, dan mengingatkan teman lain untuk saling menghargai.
+                    </button>
+                    <button onclick="checkHots5(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        D. Menjauhi kedua belah pihak supaya tidak terlibat masalah apa pun.
+                    </button>
+                </div>
+
+                <div id="hots5-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- STUDI KASUS 6 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 6: Mengakui Kesalahan & Tanggung Jawab Publik (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Analisislah situasi berikut berdasarkan prinsip <strong class="text-[#3a5a98]">Kolose 3:23</strong>!</p>
+                
+                <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-sky-900 block mb-1">Situasi:</strong>
+                    Saat bertugas merapikan peralatan laboratorium setelah praktikum, Yohanes tanpa sengaja menjatuhkan dan meretakkan kaca mikroskop. Tidak ada orang lain di ruangan saat kejadian tersebut, dan jadwal penggunaan lab berikutnya adalah kelas lain.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Pertanyaan: Tindakan manakah yang menunjukkan karakter bertanggung jawab penuh atas perbuatan sendiri?
+                </p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="checkHots6(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        A. Menyimpan mikroskop di bagian paling belakang lemari agar kerusakan tidak segera terlihat.
+                    </button>
+                    <button onclick="checkHots6(true)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        B. Segera melapor kepada guru pembimbing atau laboran secara jujur dan bersedia menerima konsekuensi atau mengganti kerusakan sesuai aturan.
+                    </button>
+                    <button onclick="checkHots6(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        C. Mengatakan bahwa alat tersebut sudah retak sebelum kelasnya masuk ke laboratorium.
+                    </button>
+                    <button onclick="checkHots6(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        D. Menunggu sampai ada siswa dari kelas berikutnya yang melaporkan kerusakan tersebut.
+                    </button>
+                </div>
+
+                <div id="hots6-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- STUDI KASUS 7 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-[#283f6e] border-b border-slate-100 pb-3 mb-3">
+                    Studi Kasus 7: Sinergi Kasih, Tanggung Jawab, dan Toleransi dalam Pelayanan Sosial (HOTS)
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">Analisislah kolaborasi lintas komunitas berikut berdasarkan ketiga pilar karakter!</p>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong class="text-amber-900 block mb-1">Skenario Kasus:</strong>
+                    OSIS bekerja sama dengan karang taruna lingkungan sekitar mengadakan bakti sosial pembersihan sungai dan pembagian sembako bagi warga terdampak banjir. Sebagian panitia berasal dari latar belakang agama dan suku yang beragam, dan muncul perbedaan pendapat mengenai susunan acara pembukaan.
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">
+                    Pertanyaan: Bagaimanakah keputusan terbaik yang memadukan nilai Kasih, Tanggung Jawab, dan Toleransi secara utuh?
+                </p>
+                
+                <div class="space-y-2.5">
+                    <button onclick="checkHots7(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        A. Memisahkan lokasi bakti sosial agar masing-masing kelompok bekerja sendiri-sendiri tanpa berinteraksi.
+                    </button>
+                    <button onclick="checkHots7(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        B. Memaksakan susunan acara dari kelompok mayoritas dan menunda pembagian bantuan sampai semua setuju.
+                    </button>
+                    <button onclick="checkHots7(true)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        C. Mengadakan musyawarah yang inklusif (Toleransi), membagi tugas secara profesional hingga tuntas (Tanggung Jawab), dan menyalurkan bantuan tanpa membeda-bedakan warga (Kasih).
+                    </button>
+                    <button onclick="checkHots7(false)" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition">
+                        D. Menyerahkan seluruh bantuan kepada warga secara simbolis tanpa ikut membersihkan lingkungan sungai.
+                    </button>
+                </div>
+
+                <div id="hots7-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-200 bg-white mt-8">
+        Media Pembelajaran Interaktif Pendidikan Agama Kristen & Budi Pekerti
+    </footer>
+
+    <script>
+        /* ===================================================
+           AUDIO SYNTHESIZER (WEB AUDIO API)
+           =================================================== */
+        let audioCtx = null;
+
+        function playSound(type) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(150, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                }
+            } catch (e) {
+                console.warn('Audio tidak tersedia:', e);
+            }
+        }
+
+        /* ===================================================
+           NAVIGATION & TABS
+           =================================================== */
+        function switchTab(tabId) {
+            document.querySelectorAll('.section-panel').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-[#3a5a98]', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-[#3a5a98]', 'hover:bg-blue-50');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.remove('bg-white', 'text-[#3a5a98]', 'hover:bg-blue-50');
+            activeBtn.classList.add('bg-[#3a5a98]', 'text-white', 'shadow-sm');
+        }
+
+        function openSubTab(subTabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-[#3a5a98]', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            document.getElementById(subTabId).classList.add('active');
+            const activeSubBtn = document.getElementById('btn-' + subTabId);
+            activeSubBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            activeSubBtn.classList.add('bg-[#3a5a98]', 'text-white');
+        }
+
+        function showBelajarDetail(subTabId) {
+            openSubTab(subTabId);
+            document.getElementById('materi-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /* ===================================================
+           GAME 1: DRAG & DROP + TAP SUPPORT
+           =================================================== */
+        const dragContainer = document.getElementById('drag-items');
+        const initialCardsHTML = dragContainer.innerHTML;
+        let matchedCount = 0;
+        let selectedTouchCard = null;
+
+        function initDragAndDrop() {
+            const draggables = document.querySelectorAll('.draggable-card');
+            const dropzones = document.querySelectorAll('.dropzone-area');
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', () => {
+                    draggable.classList.add('dragging', 'opacity-60');
+                });
+
+                draggable.addEventListener('dragend', () => {
+                    draggable.classList.remove('dragging', 'opacity-60');
+                });
+
+                // Dukungan Tap untuk perangkat layar sentuh / HP
+                draggable.addEventListener('click', () => {
+                    if (draggable.getAttribute('draggable') === 'false') return;
+                    if (selectedTouchCard) {
+                        selectedTouchCard.classList.remove('selected-touch');
+                    }
+                    if (selectedTouchCard === draggable) {
+                        selectedTouchCard = null;
+                    } else {
+                        selectedTouchCard = draggable;
+                        draggable.classList.add('selected-touch');
+                    }
+                });
+            });
+
+            dropzones.forEach(dropzone => {
+                dropzone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    dropzone.classList.add('drag-over');
+                });
+
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('drag-over');
+                });
+
+                dropzone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    dropzone.classList.remove('drag-over');
+                    const draggable = document.querySelector('.dragging');
+                    if (draggable) {
+                        processDrop(draggable, dropzone);
+                    }
+                });
+
+                // Dukungan Tap tujuan untuk perangkat layar sentuh / HP
+                dropzone.addEventListener('click', () => {
+                    if (selectedTouchCard) {
+                        processDrop(selectedTouchCard, dropzone);
+                        selectedTouchCard.classList.remove('selected-touch');
+                        selectedTouchCard = null;
+                    }
+                });
+            });
+        }
+
+        function processDrop(draggable, dropzone) {
+            const itemCategory = draggable.getAttribute('data-category');
+            const dropCategory = dropzone.getAttribute('data-category');
+            const fb = document.getElementById('game1-feedback');
+
+            if (itemCategory === dropCategory) {
+                dropzone.appendChild(draggable);
+                draggable.setAttribute('draggable', 'false');
+                draggable.classList.remove('bg-[#4895ef]', 'hover:bg-[#3a82d8]', 'cursor-grab');
+                draggable.classList.add('bg-emerald-600', 'cursor-default', 'w-full', 'text-center');
+                playSound('correct');
+                matchedCount++;
+
+                if (matchedCount === 6) {
+                    fb.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                    fb.innerHTML = '🎉 Luar Biasa! Semua nilai karakter dan ayat pendukungnya berhasil dikelompokkan dengan tepat!';
+                }
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '❌ Kategori belum tepat. Coba periksa kembali hubungan nilai karakter dan ayatnya!';
+                setTimeout(() => {
+                    if (matchedCount < 6) fb.classList.add('hidden');
+                }, 2200);
+            }
+        }
+
+        function resetGame1() {
+            matchedCount = 0;
+            selectedTouchCard = null;
+            dragContainer.innerHTML = initialCardsHTML;
+            document.querySelectorAll('.dropzone-area').forEach(dz => {
+                const title = dz.querySelector('h4').outerHTML;
+                dz.innerHTML = title;
+            });
+            const fb = document.getElementById('game1-feedback');
+            fb.className = 'hidden mt-4 p-4 rounded-xl text-sm font-medium';
+            initDragAndDrop();
+        }
+
+        initDragAndDrop();
+
+        /* ===================================================
+           GAME 2: QUIZ LOGIC
+           =================================================== */
+        const quizData = [
+            {
+                q: "Menurut Kolose 3:23, bagaimana seharusnya sikap kita saat menjalankan tugas atau tanggung jawab?",
+                options: [
+                    "Bekerja keras hanya jika diawasi oleh guru atau atasan",
+                    "Melakukannya dengan segenap hati seperti untuk Tuhan, bukan untuk manusia",
+                    "Menunggu orang lain menyelesaikan tugas terlebih dahulu",
+                    "Mengerjakan seadanya asalkan cepat selesai"
+                ],
+                ans: 1
+            },
+            {
+                q: "Ayat Alkitab yang mendorong kita untuk sedapat-dapatnya hidup dalam perdamaian dengan semua orang sebagai wujud toleransi adalah...",
+                options: [
+                    "Roma 12:18",
+                    "Kejadian 1:1",
+                    "Mazmur 23:1",
+                    "Yohanes 11:35"
+                ],
+                ans: 0
+            },
+            {
+                q: "Berdasarkan 1 Korintus 13:4-7, manakah ciri kasih sejati dalam pergaulan sehari-hari?",
+                options: [
+                    "Mengungkit-ungkit kesalahan teman di masa lalu",
+                    "Membantu teman hanya jika mendapatkan pujian",
+                    "Sabar, murah hati, dan tidak mencari keuntungan diri sendiri",
+                    "Memaksakan kehendak pribadi kepada orang lain"
+                ],
+                ans: 2
+            },
+            {
+                q: "Dalam 1 Korintus 13:6 dijelaskan bahwa kasih tidak bersukacita karena ketidakadilan, melainkan karena...",
+                options: [
+                    "Kemenangan pribadi atas orang lain",
+                    "Kebenaran",
+                    "Kekayaan materi",
+                    "Pujian dari banyak orang"
+                ],
+                ans: 1
+            },
+            {
+                q: "Makna frasa 'sedapat-dapatnya, kalau hal itu bergantung padamu' dalam Roma 12:18 mengajarkan bahwa...",
+                options: [
+                    "Perdamaian hanya perlu dijaga dengan orang yang sepaham saja",
+                    "Kita harus mengambil inisiatif aktif menjaga damai dari pihak diri kita sendiri",
+                    "Kita boleh membalas kejahatan jika orang lain memulai pertengkaran",
+                    "Toleransi berarti menyetujui semua tindakan yang salah"
+                ],
+                ans: 1
+            },
+            {
+                q: "Ketika seorang siswa tetap menjaga kebersihan kelas meskipun tidak sedang jadwal piket dan tidak dilihat guru, ia sedang mempraktikkan nilai...",
+                options: [
+                    "Tanggung jawab sesuai Kolose 3:23",
+                    "Mencari perhatian teman sekelas",
+                    "Persaingan antar kelompok",
+                    "Sikap acuh tak acuh"
+                ],
+                ans: 0
+            },
+            {
+                q: "Manakah tindakan yang mencerminkan kasih agape saat melihat teman mengalami kegagalan dalam lomba?",
+                options: [
+                    "Menyalahkannya karena kurang berlatih",
+                    "Membandingkannya dengan peserta lain yang menang",
+                    "Memberikan dukungan empati, menguatkan semangatnya, dan tetap menghargainya",
+                    "Menjauhinya agar tidak ikut merasa malu"
+                ],
+                ans: 2
+            },
+            {
+                q: "Mengapa sikap tidak sombong dan tidak pemarah (1 Korintus 13:4-5) sangat mendukung terciptanya toleransi di sekolah?",
+                options: [
+                    "Karena membuat seseorang takut menyampaikan pendapat",
+                    "Karena kerendahan hati dan pengendalian diri mencegah konflik atas perbedaan latar belakang",
+                    "Karena semua siswa menjadi memiliki hobi yang sama",
+                    "Karena menghilangkan aturan tata tertib di sekolah"
+                ],
+                ans: 1
+            },
+            {
+                q: "Menurut 1 Korintus 13:5, kasih 'tidak melakukan yang tidak sopan dan tidak mencari keuntungan diri sendiri'. Sikap yang sesuai dengan ayat ini adalah...",
+                options: [
+                    "Menghormati orang lain saat berbicara dan tulus menolong tanpa pamrih",
+                    "Membantu teman hanya ketika sedang membutuhkan bantuannya kembali",
+                    "Menyela pembicaraan orang lain agar pendapat sendiri segera diterima",
+                    "Mengutamakan kepentingan pribadi di atas kebutuhan kelompok"
+                ],
+                ans: 0
+            },
+            {
+                q: "Dalam Kolose 3:23 kita diminta bekerja dengan segenap hati seperti untuk Tuhan. Dampak positif sikap ini bagi seorang pelajar adalah...",
+                options: [
+                    "Hanya rajin belajar menjelang ujian kenaikan kelas",
+                    "Memiliki etos kerja yang tekun, disiplin, dan berkualitas baik tanpa bergantung pada pujian",
+                    "Merasa lebih hebat daripada teman-teman yang nilainya lebih rendah",
+                    "Menyerahkan semua tugas sulit kepada anggota kelompok yang paling pintar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Bagaimana cara menerapkan Roma 12:18 ketika terjadi perbedaan pendapat yang tajam dalam musyawarah kelas?",
+                options: [
+                    "Memaksakan keputusan melalui tekanan agar diskusi cepat selesai",
+                    "Meninggalkan ruang rapat sambil menyalahkan ketua kelas",
+                    "Mendengarkan setiap usulan dengan kepala dingin dan mencari jalan tengah yang damai",
+                    "Mengejek pendapat teman yang dianggap kurang masuk akal"
+                ],
+                ans: 2
+            },
+            {
+                q: "Dalam 1 Korintus 13:7 disebutkan bahwa kasih 'menutupi segala sesuatu, percaya segala sesuatu, mengharapkan segala sesuatu, sabar menanggung segala sesuatu'. Arti 'menutupi' dalam konteks ini adalah...",
+                options: [
+                    "Menyembunyikan kecurangan agar tidak diketahui pihak sekolah",
+                    "Tidak mengumbar aib atau kelemahan sesama dengan niat mempermalukan",
+                    "Berpura-pura tidak tahu ketika teman melakukan kesalahan fatal",
+                    "Menutup diri dari pergaulan dengan teman yang berbeda latar belakang"
+                ],
+                ans: 1
+            },
+            {
+                q: "Perpaduan antara sikap tanggung jawab dan toleransi di lingkungan masyarakat majemuk tampak dalam perilaku...",
+                options: [
+                    "Menjaga ketertiban lingkungan bersama serta menghormati tetangga yang sedang merayakan hari besar keagamaan",
+                    "Hanya membersihkan area depan rumah sendiri dan mengabaikan kerja bakti warga",
+                    "Membatasi pergaulan hanya dengan warga yang berasal dari daerah yang sama",
+                    "Menolak berpartisipasi dalam kegiatan sosial karena perbedaan tradisi"
+                ],
+                ans: 0
+            }
+        ];
+
+        let currentQ = 0;
+        let scoreG2 = 0;
+        let isAnsweringG2 = false;
+
+        function loadQuizG2() {
+            isAnsweringG2 = false;
+            const totalMaxScore = quizData.length * 50;
+            if (currentQ >= quizData.length) {
+                document.getElementById('quiz-game2').innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center space-y-3">
+                        <h3 class="text-lg font-bold text-emerald-900">🎉 Kuis Selesai! Skor Akhir Anda: ${scoreG2} / ${totalMaxScore}</h3>
+                        <button onclick="resetQuizG2()" class="bg-[#3a5a98] hover:bg-[#283f6e] text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+                            Ulangi Kuis
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizData[currentQ];
+            document.getElementById('q2-text').innerText = `${currentQ + 1}. ${q.q}`;
+            const optContainer = document.getElementById('q2-options');
+            optContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-[#3a5a98] text-sm transition';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnsG2(idx);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnsG2(selectedIdx) {
+            if (isAnsweringG2) return;
+            isAnsweringG2 = true;
+
+            const fb = document.getElementById('q2-feedback');
+            if (selectedIdx === quizData[currentQ].ans) {
+                playSound('correct');
+                scoreG2 += 50;
+                document.getElementById('game2-score').innerText = scoreG2;
+                fb.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = 'Jawaban Benar! Pemahaman firman Tuhan yang sangat baik. 👏';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = 'Kurang Tepat. Jawaban benar: ' + quizData[currentQ].options[quizData[currentQ].ans];
+            }
+
+            setTimeout(() => {
+                fb.className = 'hidden mt-4 p-4 rounded-xl text-sm font-medium';
+                currentQ++;
+                loadQuizG2();
+            }, 1900);
+        }
+
+        function resetQuizG2() {
+            currentQ = 0;
+            scoreG2 = 0;
+            document.getElementById('game2-score').innerText = scoreG2;
+            document.getElementById('quiz-game2').innerHTML = `
+                <p id="q2-text" class="text-base font-bold text-slate-800 mb-4"></p>
+                <div id="q2-options" class="space-y-2.5"></div>
+                <div id="q2-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+            `;
+            loadQuizG2();
+        }
+
+        loadQuizG2();
+
+        /* ===================================================
+           GAME 3: LENGKAPI AYAT ALKITAB
+           =================================================== */
+        const g3Data = [
+            {
+                ref: "1 Korintus 13:4",
+                before: "Kasih itu sabar; kasih itu ",
+                after: "; ia tidak cemburu. Ia tidak memegahkan diri dan tidak sombong.",
+                choices: ["murah hati", "pemarah", "mencari untung", "angkuh"],
+                correct: "murah hati"
+            },
+            {
+                ref: "Kolose 3:23",
+                before: "Apa pun juga yang kamu perbuat, perbuatlah dengan ",
+                after: " seperti untuk Tuhan dan bukan untuk manusia.",
+                choices: ["terpaksa", "segenap hati", "mengharap pujian", "setengah hati"],
+                correct: "segenap hati"
+            },
+            {
+                ref: "Roma 12:18",
+                before: "Sedapat-dapatnya, kalau hal itu bergantung padamu, hiduplah dalam ",
+                after: " dengan semua orang!",
+                choices: ["persaingan", "perdebatan", "perdamaian", "kesendirian"],
+                correct: "perdamaian"
+            }
+        ];
+        let g3Index = 0;
+
+        function loadGame3() {
+            const container = document.getElementById('g3-container');
+            if (g3Index >= g3Data.length) {
+                container.innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center space-y-3">
+                        <p class="font-bold text-emerald-900">🎉 Hebat! Semua ayat pendukung berhasil dilengkapi dengan tepat!</p>
+                        <button onclick="resetGame3()" class="bg-[#3a5a98] hover:bg-[#283f6e] text-white font-semibold px-4 py-2 rounded-xl text-sm transition">Main Lagi</button>
+                    </div>
+                `;
+                return;
+            }
+            document.getElementById('g3-step').innerText = g3Index + 1;
+            const item = g3Data[g3Index];
+            document.getElementById('g3-verse-box').innerHTML = `
+                <span class="text-xs font-bold uppercase tracking-wider text-[#3a5a98] block mb-1">📖 ${item.ref}</span>
+                "${item.before}<span class="inline-block px-3 py-0.5 mx-1 bg-white border-b-2 border-[#3a5a98] font-bold text-[#3a5a98]">[ ... ]</span>${item.after}"
+            `;
+            const choicesDiv = document.getElementById('g3-choices');
+            choicesDiv.innerHTML = '';
+            item.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'bg-slate-100 hover:bg-[#3a5a98] hover:text-white text-slate-800 font-semibold px-4 py-2 rounded-xl text-sm border border-slate-200 transition';
+                btn.innerText = choice;
+                btn.onclick = () => checkGame3(choice);
+                choicesDiv.appendChild(btn);
+            });
+        }
+
+        function checkGame3(selected) {
+            const fb = document.getElementById('g3-feedback');
+            const item = g3Data[g3Index];
+            if (selected === item.correct) {
+                playSound('correct');
+                fb.className = 'mt-3 p-3.5 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = `✅ Tepat! Kata "${item.correct}" melengkapi ${item.ref} dengan sempurna.`;
+                setTimeout(() => {
+                    fb.classList.add('hidden');
+                    g3Index++;
+                    loadGame3();
+                }, 1300);
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-3 p-3.5 rounded-xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '❌ Kurang tepat, coba pilih kata lain yang sesuai dengan konteks ayat!';
+            }
+        }
+
+        function resetGame3() {
+            g3Index = 0;
+            document.getElementById('g3-container').innerHTML = `
+                <div class="bg-blue-50/80 border-l-4 border-[#3a5a98] p-4 rounded-r-xl text-sm sm:text-base text-slate-800 leading-relaxed" id="g3-verse-box"></div>
+                <div class="flex flex-wrap gap-2.5" id="g3-choices"></div>
+                <div id="g3-feedback" class="hidden mt-3 p-3.5 rounded-xl text-sm font-medium"></div>
+            `;
+            loadGame3();
+        }
+        loadGame3();
+
+        /* ===================================================
+           GAME 4: TANTANGAN BENAR ATAU SALAH
+           =================================================== */
+        const g4Data = [
+            { text: "1. Menurut 1 Korintus 13:5, kasih yang sejati mudah menyimpan kesalahan orang lain dan cepat marah.", ans: false, exp: "Salah. 1 Korintus 13:5 menyatakan bahwa kasih tidak pemarah dan tidak menyimpan kesalahan orang lain." },
+            { text: "2. Kolose 3:23 mengajarkan bahwa tanggung jawab pekerjaan dilakukan dengan segenap hati seperti untuk Tuhan.", ans: true, exp: "Benar! Motivasi utama tanggung jawab Kristiani adalah memuliakan Tuhan." },
+            { text: "3. Roma 12:18 mendorong kita untuk hidup damai hanya dengan teman yang memiliki suku dan agama yang sama.", ans: false, exp: "Salah. Roma 12:18 mengajak kita hidup dalam perdamaian dengan semua orang." },
+            { text: "4. Mengakui kesalahan saat merusak barang milik sekolah merupakan wujud sikap tanggung jawab.", ans: true, exp: "Benar! Kejujuran dan kesediaan menanggung konsekuensi adalah bagian dari tanggung jawab." },
+            { text: "5. Toleransi berarti memaksa teman lain mengikuti kebiasaan kita demi menjaga ketertiban.", ans: false, exp: "Salah. Toleransi justru menghormati perbedaan latar belakang serta keyakinan sesama." }
+        ];
+        let g4Index = 0;
+        let g4Score = 0;
+        let g4Locked = false;
+
+        function loadGame4() {
+            g4Locked = false;
+            const container = document.getElementById('g4-container');
+            if (g4Index >= g4Data.length) {
+                container.innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center space-y-3">
+                        <p class="font-bold text-emerald-900">🏆 Tantangan Selesai! Skor Akhir: ${g4Score} dari ${g4Data.length}</p>
+                        <button onclick="resetGame4()" class="bg-[#3a5a98] hover:bg-[#283f6e] text-white font-semibold px-4 py-2 rounded-xl text-sm transition">Ulangi Tantangan</button>
+                    </div>
+                `;
+                return;
+            }
+            document.getElementById('g4-statement').innerText = g4Data[g4Index].text;
+        }
+
+        function checkGame4(userChoice) {
+            if (g4Locked) return;
+            g4Locked = true;
+            const item = g4Data[g4Index];
+            const fb = document.getElementById('g4-feedback');
+            if (userChoice === item.ans) {
+                playSound('correct');
+                g4Score++;
+                document.getElementById('g4-score').innerText = g4Score;
+                fb.className = 'p-3.5 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '✅ ' + item.exp;
+            } else {
+                playSound('wrong');
+                fb.className = 'p-3.5 rounded-xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '❌ ' + item.exp;
+            }
+            setTimeout(() => {
+                fb.classList.add('hidden');
+                g4Index++;
+                loadGame4();
+            }, 2100);
+        }
+
+        function resetGame4() {
+            g4Index = 0;
+            g4Score = 0;
+            document.getElementById('g4-score').innerText = 0;
+            document.getElementById('g4-container').innerHTML = `
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm sm:text-base font-medium text-slate-800" id="g4-statement"></div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="checkGame4(true)" class="flex-1 min-w-[130px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-sm">✅ BENAR</button>
+                    <button onclick="checkGame4(false)" class="flex-1 min-w-[130px] bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-sm">❌ SALAH</button>
+                </div>
+                <div id="g4-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+            `;
+            loadGame4();
+        }
+        loadGame4();
+
+        /* ===================================================
+           GAME 5: KARTU MEMORI PASANGAN NILAI & AYAT
+           =================================================== */
+        const g5Pairs = [
+            { pairId: 1, text: "❤️ KASIH" },
+            { pairId: 1, text: "📖 1 Korintus 13:4-7" },
+            { pairId: 2, text: "🛡️ TANGGUNG JAWAB" },
+            { pairId: 2, text: "📖 Kolose 3:23" },
+            { pairId: 3, text: "🤝 TOLERANSI" },
+            { pairId: 3, text: "📖 Roma 12:18" }
+        ];
+        const g5ClosedCardHTML = '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/20 text-white text-sm font-extrabold mr-2">?</span><span>Buka Kartu</span>';
+        let g5Flipped = [];
+        let g5Matched = 0;
+        let g5Lock = false;
+
+        function initGame5() {
+            const grid = document.getElementById('g5-grid');
+            const fb = document.getElementById('g5-feedback');
+            fb.className = 'hidden mt-4 p-4 rounded-xl text-sm font-medium';
+            grid.innerHTML = '';
+            g5Flipped = [];
+            g5Matched = 0;
+            g5Lock = false;
+
+            const shuffled = [...g5Pairs].sort(() => Math.random() - 0.5);
+            shuffled.forEach(card => {
+                const btn = document.createElement('button');
+                btn.className = 'h-24 rounded-xl bg-[#3a5a98] hover:bg-[#283f6e] text-white font-bold text-sm sm:text-base p-3 flex items-center justify-center text-center shadow-sm transition';
+                btn.innerHTML = g5ClosedCardHTML;
+                btn.dataset.pairId = card.pairId;
+                btn.dataset.label = card.text;
+                btn.dataset.state = 'closed';
+                btn.onclick = () => flipCardG5(btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function flipCardG5(btn) {
+            if (g5Lock || btn.dataset.state !== 'closed') return;
+            btn.dataset.state = 'open';
+            btn.classList.remove('bg-[#3a5a98]', 'hover:bg-[#283f6e]', 'text-white');
+            btn.classList.add('bg-amber-100', 'text-slate-900', 'border-2', 'border-amber-400');
+            btn.innerHTML = btn.dataset.label;
+            g5Flipped.push(btn);
+
+            if (g5Flipped.length === 2) {
+                g5Lock = true;
+                const [c1, c2] = g5Flipped;
+                if (c1.dataset.pairId === c2.dataset.pairId) {
+                    playSound('correct');
+                    c1.dataset.state = 'matched';
+                    c2.dataset.state = 'matched';
+                    c1.classList.remove('bg-amber-100', 'border-amber-400');
+                    c2.classList.remove('bg-amber-100', 'border-amber-400');
+                    c1.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700');
+                    c2.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700');
+                    g5Flipped = [];
+                    g5Lock = false;
+                    g5Matched++;
+
+                    if (g5Matched === 3) {
+                        const fb = document.getElementById('g5-feedback');
+                        fb.className = 'mt-4 p-4 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                        fb.innerHTML = '🎉 Selamat! Semua pasangan nilai karakter dan ayat Alkitab berhasil ditemukan!';
+                    }
+                } else {
+                    playSound('wrong');
+                    setTimeout(() => {
+                        [c1, c2].forEach(c => {
+                            c.dataset.state = 'closed';
+                            c.className = 'h-24 rounded-xl bg-[#3a5a98] hover:bg-[#283f6e] text-white font-bold text-sm sm:text-base p-3 flex items-center justify-center text-center shadow-sm transition';
+                            c.innerHTML = g5ClosedCardHTML;
+                        });
+                        g5Flipped = [];
+                        g5Lock = false;
+                    }, 950);
+                }
+            }
+        }
+        initGame5();
+
+        /* ===================================================
+           GAME 6: SUSUN KATA KUNCI KARAKTER
+           =================================================== */
+        const g6Words = [
+            { word: "SABAR", clue: "Petunjuk (1 Korintus 13:4): Ciri pertama kasih adalah ... dan murah hati." },
+            { word: "DAMAI", clue: "Petunjuk (Roma 12:18): Hiduplah dalam suasana ... dengan semua orang." },
+            { word: "TUHAN", clue: "Petunjuk (Kolose 3:23): Lakukanlah segala tugas dengan segenap hati seperti untuk ..." }
+        ];
+        let g6Index = 0;
+        let g6CurrentGuess = [];
+
+        function loadGame6() {
+            const fb = document.getElementById('g6-feedback');
+            fb.classList.add('hidden');
+            if (g6Index >= g6Words.length) {
+                document.getElementById('g6-clue').innerHTML = '';
+                document.getElementById('g6-answer-slots').innerHTML = '<span class="font-bold text-emerald-800">🎉 Semua kata kunci berhasil disusun!</span>';
+                document.getElementById('g6-letters').innerHTML = '<button onclick="resetGame6()" class="bg-[#3a5a98] hover:bg-[#283f6e] text-white font-semibold px-4 py-2 rounded-xl text-sm transition">Main Lagi</button>';
+                return;
+            }
+            document.getElementById('g6-step').innerText = g6Index + 1;
+            const target = g6Words[g6Index];
+            document.getElementById('g6-clue').innerText = target.clue;
+            g6CurrentGuess = [];
+            renderGame6Slots();
+
+            const lettersDiv = document.getElementById('g6-letters');
+            lettersDiv.innerHTML = '';
+            const scrambled = target.word.split('').sort(() => Math.random() - 0.5);
+            scrambled.forEach((char, idx) => {
+                const btn = document.createElement('button');
+                btn.id = 'g6-char-' + idx;
+                btn.className = 'w-11 h-11 rounded-xl bg-[#4895ef] hover:bg-[#3a5a98] text-white font-extrabold text-base shadow-sm transition';
+                btn.innerText = char;
+                btn.onclick = () => selectGame6Letter(char, btn);
+                lettersDiv.appendChild(btn);
+            });
+        }
+
+        function renderGame6Slots() {
+            const targetWord = g6Words[g6Index].word;
+            const slotsDiv = document.getElementById('g6-answer-slots');
+            slotsDiv.innerHTML = '';
+            for (let i = 0; i < targetWord.length; i++) {
+                const box = document.createElement('div');
+                box.className = 'w-11 h-11 rounded-xl bg-white border-2 border-[#3a5a98] flex items-center justify-center font-extrabold text-lg text-[#283f6e]';
+                box.innerText = g6CurrentGuess[i] ? g6CurrentGuess[i].char : '';
+                slotsDiv.appendChild(box);
+            }
+        }
+
+        function selectGame6Letter(char, btn) {
+            const targetWord = g6Words[g6Index].word;
+            if (g6CurrentGuess.length >= targetWord.length) return;
+            btn.disabled = true;
+            btn.classList.add('opacity-30', 'cursor-not-allowed');
+            g6CurrentGuess.push({ char, btn });
+            renderGame6Slots();
+
+            if (g6CurrentGuess.length === targetWord.length) {
+                const formed = g6CurrentGuess.map(item => item.char).join('');
+                const fb = document.getElementById('g6-feedback');
+                if (formed === targetWord) {
+                    playSound('correct');
+                    fb.className = 'mt-4 p-3.5 rounded-xl text-sm font-medium text-center bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                    fb.innerHTML = `✅ Benar! Kata kuncinya adalah "${targetWord}".`;
+                    setTimeout(() => {
+                        g6Index++;
+                        loadGame6();
+                    }, 1200);
+                } else {
+                    playSound('wrong');
+                    fb.className = 'mt-4 p-3.5 rounded-xl text-sm font-medium text-center bg-rose-100 text-rose-900 border border-rose-300 block';
+                    fb.innerHTML = '❌ Urutan huruf belum tepat. Tekan "Hapus Huruf" untuk mencoba lagi!';
+                }
+            }
+        }
+
+        function clearGame6Word() {
+            if (g6Index >= g6Words.length) return;
+            g6CurrentGuess.forEach(item => {
+                item.btn.disabled = false;
+                item.btn.classList.remove('opacity-30', 'cursor-not-allowed');
+            });
+            g6CurrentGuess = [];
+            document.getElementById('g6-feedback').classList.add('hidden');
+            renderGame6Slots();
+        }
+
+        function resetGame6() {
+            g6Index = 0;
+            loadGame6();
+        }
+        loadGame6();
+
+        /* ===================================================
+           GAME 7: DETEKTIF SIKAP (TEMUKAN PENGECUALIAN)
+           =================================================== */
+        const g7Data = [
+            {
+                prompt: "Pilihlah 1 sikap yang BUKAN merupakan ciri Kasih menurut 1 Korintus 13:4-7:",
+                options: [
+                    { text: "Sabar dan murah hati", isOdd: false },
+                    { text: "Memegahkan diri dan sombong", isOdd: true },
+                    { text: "Bersukacita karena kebenaran", isOdd: false },
+                    { text: "Tidak mencari keuntungan diri sendiri", isOdd: false }
+                ],
+                reason: "Tepat! 1 Korintus 13:4 menegaskan bahwa kasih tidak memegahkan diri dan tidak sombong."
+            },
+            {
+                prompt: "Pilihlah 1 perilaku yang BUKAN wujud Tanggung Jawab sesuai Kolose 3:23:",
+                options: [
+                    { text: "Menyelesaikan tugas kelompok tepat waktu", isOdd: false },
+                    { text: "Bekerja giat hanya ketika dipuji guru", isOdd: true },
+                    { text: "Menjaga amanah yang dipercayakan", isOdd: false },
+                    { text: "Berani mengakui kesalahan dengan jujur", isOdd: false }
+                ],
+                reason: "Tepat! Kolose 3:23 mengajarkan agar kita bekerja dengan segenap hati seperti untuk Tuhan, bukan sekadar mencari pujian manusia."
+            },
+            {
+                prompt: "Pilihlah 1 tindakan yang BUKAN mencerminkan Toleransi sesuai Roma 12:18:",
+                options: [
+                    { text: "Memberi ketenangan saat teman beribadah", isOdd: false },
+                    { text: "Mendengarkan pendapat berbeda saat diskusi", isOdd: false },
+                    { text: "Menertawakan logat daerah teman baru", isOdd: true },
+                    { text: "Menjaga kerukunan lintas latar belakang", isOdd: false }
+                ],
+                reason: "Tepat! Menertawakan logat atau budaya orang lain bertentangan dengan semangat hidup damai dengan semua orang."
+            }
+        ];
+        let g7Index = 0;
+        let g7Locked = false;
+
+        function loadGame7() {
+            g7Locked = false;
+            const fb = document.getElementById('g7-feedback');
+            fb.classList.add('hidden');
+            if (g7Index >= g7Data.length) {
+                document.getElementById('g7-prompt').innerText = '';
+                document.getElementById('g7-options').innerHTML = `
+                    <div class="col-span-full bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center space-y-3">
+                        <p class="font-bold text-emerald-900">🕵️‍♂️ Misi Detektif Selesai! Kamu berhasil mengidentifikasi semua sikap yang tidak sesuai nilai karakter.</p>
+                        <button onclick="resetGame7()" class="bg-[#3a5a98] hover:bg-[#283f6e] text-white font-semibold px-4 py-2 rounded-xl text-sm transition">Main Lagi</button>
+                    </div>
+                `;
+                return;
+            }
+            document.getElementById('g7-step').innerText = g7Index + 1;
+            const round = g7Data[g7Index];
+            document.getElementById('g7-prompt').innerText = round.prompt;
+            const optDiv = document.getElementById('g7-options');
+            optDiv.innerHTML = '';
+
+            round.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'p-3.5 rounded-xl bg-slate-50 hover:bg-purple-50 border-2 border-slate-200 hover:border-purple-500 text-left text-sm font-medium text-slate-800 transition';
+                btn.innerText = opt.text;
+                btn.onclick = () => checkGame7(opt.isOdd, round.reason);
+                optDiv.appendChild(btn);
+            });
+        }
+
+        function checkGame7(isOdd, reason) {
+            if (g7Locked) return;
+            const fb = document.getElementById('g7-feedback');
+            if (isOdd) {
+                g7Locked = true;
+                playSound('correct');
+                fb.className = 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '✅ ' + reason;
+                setTimeout(() => {
+                    g7Index++;
+                    loadGame7();
+                }, 1800);
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '❌ Sikap tersebut justru sesuai dengan nilai karakter. Cari 1 pilihan yang bertentangan!';
+            }
+        }
+
+        function resetGame7() {
+            g7Index = 0;
+            loadGame7();
+        }
+        loadGame7();
+
+        /* ===================================================
+           HOTS EXERCISES LOGIC
+           =================================================== */
+        function checkHots1(isCorrect) {
+            const fb = document.getElementById('hots1-feedback');
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Tepat!</strong><br>Kasih (1 Korintus 13) diwujudkan melalui empati kepada teman yang mengalami musibah sakit, sementara Tanggung Jawab (Kolose 3:23) diwujudkan dengan memastikan tugas kelompok tetap selesai dengan baik melalui kerja sama tim.';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '<strong>Kurang Tepat.</strong><br>Mencoret nama teman yang sedang sakit keras atau memarahinya tidak mencerminkan kasih yang sabar dan murah hati. Sebagai ketua yang bertanggung jawab, Andi perlu mengoordinasikan solusi bersama dengan penuh empati.';
+            }
+        }
+
+        function checkHots2(userAns) {
+            const fb = document.getElementById('hots2-feedback');
+            if (userAns === true) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Benar!</strong><br>Selaras dengan Roma 12:18, Maria berinisiatif menjaga perdamaian dan menghormati hak beribadah setiap anggota panitia tanpa mengabaikan tujuan latihan bersama.';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerText = 'Jawaban belum tepat. Mengatur jadwal agar semua orang dapat beribadah dengan tenang justru merupakan wujud nyata toleransi dan tanggung jawab kepemimpinan.';
+            }
+        }
+
+        function checkHots3(isCorrect) {
+            const fb = document.getElementById('hots3-feedback');
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Tepat!</strong><br>Sesuai Kolose 3:23, integritas diukur dari kejujuran di hadapan Tuhan meskipun tidak ada pengawas. Menasihati sahabat dengan lembut setelah ujian juga mencerminkan kasih yang bersukacita dalam kebenaran (1 Korintus 13:6).';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '<strong>Kurang Tepat.</strong><br>Menyontek—baik sedikit maupun banyak—melanggar tanggung jawab kejujuran, sedangkan mempermalukan teman secara kasar tidak mencerminkan kasih yang lemah lembut.';
+            }
+        }
+
+        function checkHots4(isCorrect) {
+            const fb = document.getElementById('hots4-feedback');
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Tepat!</strong><br>Berdasarkan 1 Korintus 13:4-7, kasih tidak pemarah dan tidak membalas kejahatan, namun tetap berpegang pada kebenaran. Klarifikasi secara santun menjaga nama baik sekaligus meredakan konflik.';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '<strong>Kurang Tepat.</strong><br>Membalas dengan kemarahan memperbesar konflik, sedangkan memendam dendam atau memutus komunikasi tanpa klarifikasi membuat kesalahpahaman berlarut-larut.';
+            }
+        }
+
+        function checkHots5(isCorrect) {
+            const fb = document.getElementById('hots5-feedback');
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Tepat!</strong><br>Sesuai Roma 12:18, pembawa damai bertindak aktif merangkul sesama yang berbeda latar belakang budaya serta menciptakan lingkungan kelas yang aman dan saling menghormati.';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '<strong>Kurang Tepat.</strong><br>Toleransi berarti menghargai kekhasan budaya orang lain, bukan memaksa mereka menghilangkan identitas asalnya atau membiarkan perundungan terjadi.';
+            }
+        }
+
+        function checkHots6(isCorrect) {
+            const fb = document.getElementById('hots6-feedback');
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Tepat!</strong><br>Tanggung jawab sejati (Kolose 3:23) tampak ketika seseorang berani mengakui kesalahan dan menanggung risikonya dengan jujur demi keselamatan serta kelancaran pengguna berikutnya.';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '<strong>Kurang Tepat.</strong><br>Menyembunyikan kerusakan atau melemparkan kesalahan kepada orang lain bertentangan dengan kejujuran dan tanggung jawab moral.';
+            }
+        }
+
+        function checkHots7(isCorrect) {
+            const fb = document.getElementById('hots7-feedback');
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-900 border border-emerald-300 block';
+                fb.innerHTML = '<strong>Analisis Sangat Tepat!</strong><br>Keputusan ini menyatukan ketiga pilar: menghormati keragaman dalam musyawarah (Roma 12:18), menuntaskan amanah kerja sosial dengan sungguh-sungguh (Kolose 3:23), dan melayani sesama tanpa diskriminasi (1 Korintus 13:4-7).';
+            } else {
+                playSound('wrong');
+                fb.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed bg-rose-100 text-rose-900 border border-rose-300 block';
+                fb.innerHTML = '<strong>Kurang Tepat.</strong><br>Pelayanan sosial yang berkarakter membutuhkan kebersamaan yang menghargai perbedaan, ketuntasan kerja, dan kepedulian yang tulus bagi semua warga.';
+            }
+        }
+    </script>
+</body>
+</html>
