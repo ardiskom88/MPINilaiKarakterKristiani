@@ -238,10 +238,15 @@
 
             <!-- GAME 2 -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                     <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 2: Kuis Pemahaman Ayat & Nilai</h2>
-                    <div class="bg-blue-50 text-[#3a5a98] font-bold px-3.5 py-1.5 rounded-full text-sm">
-                        Skor: <span id="game2-score">0</span>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-slate-100 text-slate-700 font-bold px-3 py-1.5 rounded-full text-xs sm:text-sm">
+                            Soal <span id="g2-progress">1 / 27</span>
+                        </span>
+                        <div class="bg-blue-50 text-[#3a5a98] font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
+                            Skor: <span id="game2-score">0</span>
+                        </div>
                     </div>
                 </div>
                 <div id="quiz-game2">
@@ -1096,6 +1101,46 @@
                     "Mengutamakan kepentingan pribadi di atas kerukunan bersama"
                 ],
                 ans: 1
+            },
+            {
+                q: "Dalam 1 Korintus 13:4 dikatakan bahwa kasih 'tidak memegahkan diri dan tidak sombong'. Saat berhasil memimpin kegiatan sekolah dengan sukses, sikap yang mencerminkan ayat ini adalah...",
+                options: [
+                    "Mengakui bahwa keberhasilan tersebut adalah hasil kerja keras seluruh tim dan anugerah Tuhan",
+                    "Menceritakan berulang kali bahwa acara tersebut tidak akan sukses tanpa dirinya",
+                    "Meremehkan kontribusi anggota panitia lain yang tugasnya terlihat sederhana",
+                    "Menuntut penghargaan khusus di depan seluruh siswa"
+                ],
+                ans: 0
+            },
+            {
+                q: "Bagaimana penerapan Kolose 3:23 ketika seorang siswa menghadapi mata pelajaran atau tugas kelompok yang terasa sulit dan membosankan?",
+                options: [
+                    "Mengerjakannya dengan sungguh-sungguh, tekun mencari solusi, dan tidak mudah menyerah",
+                    "Menyalin pekerjaan teman agar tidak perlu berpikir terlalu keras",
+                    "Mengeluh terus-menerus dan membiarkan tugas tersebut terbengkalai",
+                    "Mengerjakan bagian yang mudah saja lalu menyerahkan sisanya kepada orang lain"
+                ],
+                ans: 0
+            },
+            {
+                q: "Menurut Roma 12:18, sikap yang perlu dikembangkan ketika hidup bertetangga dengan warga yang memiliki tradisi dan tata cara ibadah berbeda adalah...",
+                options: [
+                    "Saling menghormati, menjaga ketenangan lingkungan saat ibadah berlangsung, dan menjalin silaturahmi yang hangat",
+                    "Menutup diri dan tidak pernah menyapa tetangga yang berbeda keyakinan",
+                    "Memperdebatkan perbedaan tradisi di depan umum setiap kali bertemu",
+                    "Hanya mau bekerja sama jika ada kepentingan mendesak saja"
+                ],
+                ans: 0
+            },
+            {
+                q: "Ketika seseorang menggabungkan kasih yang sabar (1 Korintus 13:4) dengan tanggung jawab yang jujur (Kolose 3:23) dalam kepemimpinan kelompok, ia akan...",
+                options: [
+                    "Membimbing anggota yang masih kesulitan dengan sabar sekaligus memastikan seluruh tugas selesai tepat waktu",
+                    "Memarahi anggota yang lambat bekerja lalu mengerjakan semuanya sendirian",
+                    "Membiarkan tugas tidak selesai demi menjaga perasaan anggota kelompok",
+                    "Mencari-cari kesalahan anggota kelompok untuk dilaporkan kepada guru"
+                ],
+                ans: 0
             }
         ];
 
@@ -1106,7 +1151,9 @@
         function loadQuizG2() {
             isAnsweringG2 = false;
             const totalMaxScore = quizData.length * 50;
+            const progressBadge = document.getElementById('g2-progress');
             if (currentQ >= quizData.length) {
+                if (progressBadge) progressBadge.innerText = `Selesai (${quizData.length} Soal)`;
                 document.getElementById('quiz-game2').innerHTML = `
                     <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center space-y-3">
                         <h3 class="text-lg font-bold text-emerald-900">🎉 Kuis Selesai! Skor Akhir Anda: ${scoreG2} / ${totalMaxScore}</h3>
@@ -1118,6 +1165,7 @@
                 return;
             }
 
+            if (progressBadge) progressBadge.innerText = `${currentQ + 1} / ${quizData.length}`;
             const q = quizData[currentQ];
             document.getElementById('q2-text').innerText = `${currentQ + 1}. ${q.q}`;
             const optContainer = document.getElementById('q2-options');
