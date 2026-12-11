@@ -256,7 +256,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                     <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 3: Lengkapi Ayat Alkitab</h2>
                     <span class="bg-indigo-50 text-[#3a5a98] font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
-                        Ayat <span id="g3-step">1</span> / 3
+                        Ayat <span id="g3-step">1</span> / 5
                     </span>
                 </div>
                 <p class="text-sm text-slate-600 mb-4">Pilih kata yang tepat untuk melengkapi intisari ayat pendukung berikut:</p>
@@ -307,7 +307,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                     <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 6: Susun Kata Kunci Karakter</h2>
                     <span class="bg-amber-50 text-amber-800 font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
-                        Kata <span id="g6-step">1</span> / 3
+                        Kata <span id="g6-step">1</span> / 5
                     </span>
                 </div>
                 <p class="text-sm text-slate-600 mb-3" id="g6-clue"></p>
@@ -326,7 +326,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                     <h2 class="text-lg sm:text-xl font-bold text-[#283f6e]">Game 7: Detektif Sikap (Temukan Pengecualian)</h2>
                     <span class="bg-purple-50 text-purple-800 font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
-                        Ronde <span id="g7-step">1</span> / 3
+                        Ronde <span id="g7-step">1</span> / 5
                     </span>
                 </div>
                 <p class="text-sm font-semibold text-slate-800 mb-3" id="g7-prompt"></p>
@@ -1056,6 +1056,46 @@
                     "Mendiamkan anggota tersebut sampai tugas kelompok selesai"
                 ],
                 ans: 1
+            },
+            {
+                q: "Dalam 1 Korintus 13:4 disebutkan bahwa kasih 'tidak cemburu'. Penerapan sikap ini ketika teman meraih prestasi lebih tinggi adalah...",
+                options: [
+                    "Turut bersukacita, memberi selamat dengan tulus, dan menjadikannya motivasi belajar",
+                    "Mencari-cari kekurangan di balik keberhasilan yang telah diraihnya",
+                    "Menjauhinya karena merasa tersaingi dalam pergaulan kelas",
+                    "Menyebarkan anggapan bahwa ia menang hanya karena keberuntungan"
+                ],
+                ans: 0
+            },
+            {
+                q: "Makna bekerja 'bukan untuk manusia' dalam Kolose 3:23 mengajarkan bahwa standar kualitas kerja kita seharusnya...",
+                options: [
+                    "Disesuaikan dengan besar kecilnya hadiah yang akan diterima",
+                    "Tetap maksimal dan jujur meskipun tidak ada yang memberi pujian",
+                    "Hanya dilakukan sungguh-sungguh jika dinilai langsung oleh pimpinan",
+                    "Cukup memenuhi batas minimal agar tidak mendapat teguran"
+                ],
+                ans: 1
+            },
+            {
+                q: "Bagaimana cara menunjukkan toleransi sesuai Roma 12:18 di ruang digital atau media sosial?",
+                options: [
+                    "Menulis komentar yang santun, tidak memprovokasi perbedaan keyakinan, dan menghargai sesama pengguna",
+                    "Membagikan unggahan yang merendahkan tradisi kelompok masyarakat lain",
+                    "Membalas setiap perbedaan pendapat dengan kata-kata kasar",
+                    "Membuat akun anonim untuk menyindir teman yang berbeda pandangan"
+                ],
+                ans: 0
+            },
+            {
+                q: "Sinergi antara kasih (1 Korintus 13:4-7), tanggung jawab (Kolose 3:23), dan toleransi (Roma 12:18) dalam kehidupan remaja Kristen menghasilkan pribadi yang...",
+                options: [
+                    "Eksklusif dan hanya mau bergaul dengan kelompoknya sendiri",
+                    "Penuh empati, dapat dipercaya dalam tugas, serta menjadi pembawa damai di tengah keragaman",
+                    "Mudah tersinggung saat menerima masukan dari orang lain",
+                    "Mengutamakan kepentingan pribadi di atas kerukunan bersama"
+                ],
+                ans: 1
             }
         ];
 
@@ -1154,6 +1194,20 @@
                 after: " dengan semua orang!",
                 choices: ["persaingan", "perdebatan", "perdamaian", "kesendirian"],
                 correct: "perdamaian"
+            },
+            {
+                ref: "1 Korintus 13:6",
+                before: "Ia tidak bersukacita karena ketidakadilan, tetapi karena ",
+                after: ".",
+                choices: ["kebenaran", "kemegahan", "kekuasaan", "keuntungan"],
+                correct: "kebenaran"
+            },
+            {
+                ref: "Kolose 3:23",
+                before: "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hati seperti untuk ",
+                after: " dan bukan untuk manusia.",
+                choices: ["pujian", "Tuhan", "imbalan", "diri sendiri"],
+                correct: "Tuhan"
             }
         ];
         let g3Index = 0;
@@ -1372,7 +1426,9 @@
         const g6Words = [
             { word: "SABAR", clue: "Petunjuk (1 Korintus 13:4): Ciri pertama kasih adalah ... dan murah hati." },
             { word: "DAMAI", clue: "Petunjuk (Roma 12:18): Hiduplah dalam suasana ... dengan semua orang." },
-            { word: "TUHAN", clue: "Petunjuk (Kolose 3:23): Lakukanlah segala tugas dengan segenap hati seperti untuk ..." }
+            { word: "TUHAN", clue: "Petunjuk (Kolose 3:23): Lakukanlah segala tugas dengan segenap hati seperti untuk ..." },
+            { word: "KASIH", clue: "Petunjuk (1 Korintus 13:4-7): Nilai utama yang tidak cemburu, tidak sombong, dan tidak mencari keuntungan diri sendiri." },
+            { word: "JUJUR", clue: "Petunjuk (Kolose 3:23): Sikap integritas dalam melaksanakan tanggung jawab tanpa menyontek atau berbohong." }
         ];
         let g6Index = 0;
         let g6CurrentGuess = [];
@@ -1494,6 +1550,26 @@
                     { text: "Menjaga kerukunan lintas latar belakang", isOdd: false }
                 ],
                 reason: "Tepat! Menertawakan logat atau budaya orang lain bertentangan dengan semangat hidup damai dengan semua orang."
+            },
+            {
+                prompt: "Pilihlah 1 sikap yang BUKAN merupakan ciri Kasih sejati menurut 1 Korintus 13:5-6:",
+                options: [
+                    { text: "Bersukacita karena kebenaran", isOdd: false },
+                    { text: "Mengungkit-ungkit kesalahan lama teman", isOdd: true },
+                    { text: "Menolong teman dengan tulus tanpa pamrih", isOdd: false },
+                    { text: "Berbicara sopan dan menghargai sesama", isOdd: false }
+                ],
+                reason: "Tepat! 1 Korintus 13:5 mengajarkan bahwa kasih tidak menyimpan kesalahan orang lain."
+            },
+            {
+                prompt: "Pilihlah 1 perilaku yang BUKAN mencerminkan Tanggung Jawab & Toleransi di masyarakat:",
+                options: [
+                    { text: "Menjaga ketertiban lingkungan saat ada acara warga", isOdd: false },
+                    { text: "Menyebarkan pesan hoaks yang memecah belah", isOdd: true },
+                    { text: "Menyelesaikan bagian tugas kerja bakti dengan tuntas", isOdd: false },
+                    { text: "Menghormati tetangga yang berbeda tradisi", isOdd: false }
+                ],
+                reason: "Tepat! Menyebarkan hoaks yang memecah belah merusak perdamaian (Roma 12:18) dan mengabaikan tanggung jawab sosial."
             }
         ];
         let g7Index = 0;
